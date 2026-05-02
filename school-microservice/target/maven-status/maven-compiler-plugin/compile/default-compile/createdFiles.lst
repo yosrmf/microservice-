@@ -1,0 +1,15 @@
+edu\isgb\school\SchoolMicroserviceApplication.class
+edu\isgb\school\entities\Address.class
+edu\isgb\school\test\TestSchoolController.class
+edu\isgb\school\repositories\StudentRepository.class
+edu\isgb\school\repositories\AddressRepository.class
+edu\isgb\school\repositories\DepartmentRepository.class
+edu\isgb\school\entities\Department.class
+edu\isgb\school\entities\Course.class
+edu\isgb\school\repositories\CourseRepository.class
+edu\isgb\school\repositories\SchoolRepository.class
+edu\isgb\school\entities\Instructor.class
+edu\isgb\school\entities\Student.class
+edu\isgb\school\repositories\InstructorRepository.class
+edu\isgb\school\service\SchoolService.class
+edu\isgb\school\entities\School.class

@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "School Microservice API",
+    "description": "Collection Postman pour tester le mini-projet School Microservice",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "School",
+      "item": [
+        {
+          "name": "a. Creer une School",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/school/schools",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ISG Bizerte\",\n  \"phone\": 123456789\n}"
+            }
+          }
+        },
+        {
+          "name": "b. Get School by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/schools/1"
+          }
+        },
+        {
+          "name": "Lister toutes les Schools",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/schools"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "item": [
+        {
+          "name": "c. Creer un Student avec Address",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/school/students?schoolId=1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ahmed Ben Ali\",\n  \"birthDate\": \"2000-05-15\",\n  \"address\": {\n    \"street\": \"Rue de la Republique\",\n    \"city\": \"Bizerte\",\n    \"postalCode\": \"7000\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "d. Lister tous les Students",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/students"
+          }
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/students/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Instructor",
+      "item": [
+        {
+          "name": "e. Creer un Instructor avec Courses",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/school/instructors",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Wafa Neji\",\n  \"courses\": [\n    {\"name\": \"Java Avance\"},\n    {\"name\": \"Architectures Logicielles\"}\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "f. Chercher Instructors par nom",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/instructors/search?name=Wafa"
+          }
+        },
+        {
+          "name": "g. Get Instructor by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/instructors/1"
+          }
+        },
+        {
+          "name": "Lister tous les Instructors",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/instructors"
+          }
+        },
+        {
+          "name": "i. Lister les Courses d'un Instructor",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/instructors/1/courses"
+          }
+        },
+        {
+          "name": "j. Ajouter un Course a un Instructor",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/api/school/instructors/1/courses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Spring Boot\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Course",
+      "item": [
+        {
+          "name": "h. Get Course by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/courses/1"
+          }
+        },
+        {
+          "name": "Lister tous les Courses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/school/courses"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
